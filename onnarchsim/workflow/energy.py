@@ -417,11 +417,12 @@ def energy_calculator(
         total_computation_latency["total_tuning_latency"] += switching_cycles
         total_computation_latency["total_static_latency"] += max_cycle
 
+    # cycles / GHz = ns, convert to s
     total_computation_latency["total_tuning_latency"] = (
-        total_computation_latency["total_tuning_latency"] / work_freq * 10e-9
+        total_computation_latency["total_tuning_latency"] / work_freq * 1e-9
     )
     total_computation_latency["total_static_latency"] = (
-        total_computation_latency["total_static_latency"] / work_freq * 10e-9
+        total_computation_latency["total_static_latency"] / work_freq * 1e-9
     )
 
     return devices, total_computation_latency
